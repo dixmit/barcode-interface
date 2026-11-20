@@ -151,7 +151,7 @@
                         <div class="barcode-scanner-filter-toolbar">
                             <button
                                 type="button"
-                                class="ilx-kw-tool-button"
+                                class="barcode-scanner-filter-tool-button"
                                 t-att-class="{active: state.openMenu === 'filters', 'has-value': state.activeFilters.length}"
                                 t-on-click="() => this.toggleMenu('filters')"
                             >
@@ -159,14 +159,14 @@
                                 <span>Filters</span>
                                 <span
                                     t-if="state.activeFilters.length"
-                                    class="ilx-kw-tool-count"
+                                    class="barcode-scanner-filter-tool-count"
                                     t-esc="state.activeFilters.length"
                                 />
                                 <i class="fa fa-caret-down" />
                             </button>
                             <button
                                 type="button"
-                                class="ilx-kw-tool-button"
+                                class="barcode-scanner-filter-tool-button"
                                 t-att-class="{active: state.openMenu === 'group', 'has-value': state.groupByLevels.length}"
                                 t-on-click="() => this.toggleMenu('group')"
                             >
@@ -174,7 +174,7 @@
                                 <span>Group by</span>
                                 <i class="fa fa-caret-down" />
                             </button>
-                            <div class="ilx-kw-tool-spacer" />
+                            <div class="barcode-scanner-filter-tool-spacer" />
                             <button
                                 type="button"
                                 class="barcode-scanner-filter-tool-button barcode-scanner-star-button"
@@ -188,14 +188,16 @@
                             </button>
 
                             <div
-                                class="ilx-kw-menu"
+                                class="barcode-scanner-filter-menu"
                                 t-if="state.openMenu === 'filters'"
                             >
-                                <div class="ilx-kw-menu-section">
-                                    <div class="ilx-kw-menu-title">Quick filters</div>
+                                <div class="barcode-scanner-filter-menu-section">
+                                    <div
+                                        class="barcode-scanner-filter-menu-title"
+                                    >Quick filters</div>
                                     <button
                                         type="button"
-                                        class="ilx-kw-menu-option"
+                                        class="barcode-scanner-filter-menu-option"
                                         t-att-class="{selected: isReadyQuickActive}"
                                         t-on-click="() => this.toggleReadyQuick()"
                                     >
@@ -206,11 +208,13 @@
                                         <span t-esc="readyStateLabel" />
                                     </button>
                                 </div>
-                                <div class="ilx-kw-menu-section">
-                                    <div class="ilx-kw-menu-title">Status</div>
+                                <div class="barcode-scanner-filter-menu-section">
+                                    <div
+                                        class="barcode-scanner-filter-menu-title"
+                                    >Status</div>
                                     <button
                                         type="button"
-                                        class="ilx-kw-menu-option"
+                                        class="barcode-scanner-filter-menu-option"
                                         t-att-class="{selected: !state.activeFilters.includes('state')}"
                                         t-on-click="() => this.setStateFilter('all')"
                                     >
@@ -227,7 +231,7 @@
                                     >
                                         <button
                                             type="button"
-                                            class="ilx-kw-menu-option"
+                                            class="barcode-scanner-filter-menu-option"
                                             t-att-class="{selected: state.activeFilters.includes('state') &amp;&amp; state.filterValues.state === entry[0]}"
                                             t-on-click="() => this.setStateFilter(entry[0])"
                                         >
@@ -239,8 +243,10 @@
                                         </button>
                                     </t>
                                 </div>
-                                <div class="ilx-kw-menu-section">
-                                    <div class="ilx-kw-menu-title">Date</div>
+                                <div class="barcode-scanner-filter-menu-section">
+                                    <div
+                                        class="barcode-scanner-filter-menu-title"
+                                    >Date</div>
                                     <t
                                         t-foreach="dateFilterOptions"
                                         t-as="opt"
@@ -248,7 +254,7 @@
                                     >
                                         <button
                                             type="button"
-                                            class="ilx-kw-menu-option"
+                                            class="barcode-scanner-filter-menu-option"
                                             t-att-class="{selected: isDateOptionSelected(opt.value)}"
                                             t-on-click="() => this.setDateFilter(opt.value)"
                                         >
@@ -260,7 +266,7 @@
                                         </button>
                                     </t>
                                     <div
-                                        class="ilx-kw-menu-custom-date"
+                                        class="barcode-scanner-filter-menu-custom-date"
                                         t-if="state.filterValues.date &amp;&amp; state.filterValues.date.startsWith('custom:')"
                                     >
                                         <input
@@ -273,9 +279,14 @@
                                 </div>
                             </div>
 
-                            <div class="ilx-kw-menu" t-if="state.openMenu === 'group'">
-                                <div class="ilx-kw-menu-section">
-                                    <div class="ilx-kw-menu-title">Group by</div>
+                            <div
+                                class="barcode-scanner-filter-menu"
+                                t-if="state.openMenu === 'group'"
+                            >
+                                <div class="barcode-scanner-filter-menu-section">
+                                    <div
+                                        class="barcode-scanner-filter-menu-title"
+                                    >Group by</div>
                                     <t
                                         t-foreach="groupOrder"
                                         t-as="group"
@@ -283,7 +294,7 @@
                                     >
                                         <button
                                             type="button"
-                                            class="ilx-kw-menu-option"
+                                            class="barcode-scanner-filter-menu-option"
                                             t-att-class="{selected: state.groupByLevels.includes(group)}"
                                             t-on-click="() => this.toggleGroupLevel(group)"
                                         >
@@ -299,7 +310,7 @@
                         </div>
 
                         <div
-                            class="ilx-kw-facets"
+                            class="barcode-scanner-filter-facets"
                             t-if="state.activeFilters.length || state.groupByLevels.length"
                         >
                             <t
@@ -307,15 +318,15 @@
                                 t-as="filter"
                                 t-key="filter"
                             >
-                                <span class="ilx-kw-facet">
-                                    <span class="ilx-kw-facet-text"><t
+                                <span class="barcode-scanner-filter-facet">
+                                    <span class="barcode-scanner-filter-facet-text"><t
                                         t-esc="filterLabels[filter]"
                                     />: <t
                                         t-esc="getFilterDisplayValue(filter)"
                                     /></span>
                                     <button
                                         type="button"
-                                        class="ilx-kw-facet-remove"
+                                        class="barcode-scanner-filter-facet-remove"
                                         t-on-click="() => this.removeFilter(filter)"
                                     >
                                         <i class="fa fa-times" />
@@ -327,14 +338,16 @@
                                 t-as="group"
                                 t-key="group"
                             >
-                                <span class="ilx-kw-facet ilx-kw-facet-group">
-                                    <span class="ilx-kw-facet-text">
+                                <span
+                                    class="barcode-scanner-filter-facet barcode-scanner-filter-facet-group"
+                                >
+                                    <span class="barcode-scanner-filter-facet-text">
                                         <i class="fa fa-layer-group" />
                                         <t t-esc="groupLabels[group] || group" />
                                     </span>
                                     <button
                                         type="button"
-                                        class="ilx-kw-facet-remove"
+                                        class="barcode-scanner-filter-facet-remove"
                                         t-on-click="() => this.removeGroup(group)"
                                     >
                                         <i class="fa fa-times" />
